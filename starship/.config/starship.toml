@@ -1,0 +1,118 @@
+# -------------------------
+# ICARUS — starship.toml
+# Mission Control | Oxocarbon
+# -------------------------
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[░▒▓](fg:#161616)\
+[$os](bg:#161616 fg:#78a9ff)\
+[](fg:#161616 bg:#262626)\
+[$directory](bg:#262626 fg:#f2f4f8)\
+[](fg:#262626 bg:#393939)\
+[$git_branch$git_status](bg:#393939 fg:#33b1ff)\
+[](fg:#393939 bg:#161616)\
+[$python$rust$lua$nodejs](bg:#161616 fg:#42be65)\
+[ ](fg:#161616)\
+$fill\
+[$cmd_duration](fg:#ffe97b)\
+[ ](fg:#393939)\
+[$time](fg:#dde1e7)\
+[▓▒░](fg:#161616)\
+\n$character"""
+
+[os]
+disabled = false
+format = "[$symbol ]($style)"
+style = "bg:#161616 fg:#78a9ff"
+
+[os.symbols]
+Arch = " "
+Linux = " "
+
+[directory]
+style = "bg:#262626 fg:#f2f4f8"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " 󰌾"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"wallpapers" = " "
+"~" = " "
+
+[git_branch]
+symbol = " "
+style = "bg:#393939 fg:#33b1ff"
+format = "[ $symbol$branch ]($style)"
+
+[git_status]
+style = "bg:#393939 fg:#33b1ff"
+format = "[$all_status$ahead_behind ]($style)"
+conflicted = "⚡"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?"
+stashed = "󰏗"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+
+[fill]
+symbol = " "
+
+[cmd_duration]
+min_time = 2000
+format = "[ 󱎫 $duration ]($style)"
+style = "fg:#ffe97b"
+
+[time]
+disabled = false
+format = "[ 󱑂 $time ]($style)"
+style = "fg:#dde1e7"
+time_format = "%H:%M"
+
+[character]
+success_symbol = "[❯](fg:#78a9ff)"
+error_symbol = "[❯](fg:#ff7eb6)"
+vimcmd_symbol = "[❮](fg:#42be65)"
+
+[python]
+symbol = " "
+style = "bg:#161616 fg:#42be65"
+format = "[ $symbol$version ]($style)"
+
+[rust]
+symbol = " "
+style = "bg:#161616 fg:#42be65"
+format = "[ $symbol$version ]($style)"
+
+[lua]
+symbol = " "
+style = "bg:#161616 fg:#42be65"
+format = "[ $symbol$version ]($style)"
+
+[nodejs]
+symbol = " "
+style = "bg:#161616 fg:#42be65"
+format = "[ $symbol$version ]($style)"
+
+[battery]
+full_symbol = "󰁹 "
+charging_symbol = "󰂄 "
+discharging_symbol = "󰂃 "
+
+[[battery.display]]
+threshold = 20
+style = "fg:#ff7eb6"
+
+[[battery.display]]
+threshold = 50
+style = "fg:#ffe97b"

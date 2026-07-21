@@ -1,0 +1,55 @@
+/* Oxocarbon Dark — Wofi */
+
+window {
+    background-color: #161616;
+    border: 1px solid #393939;
+    border-radius: 8px;
+    font-family: "FiraCode Nerd Font", monospace;
+    font-size: 14px;
+}
+
+#input {
+    background-color: #262626;
+    color: #f2f4f8;
+    border: 1px solid #393939;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 8px;
+}
+
+#input:focus {
+    border-color: #78a9ff;
+    outline: none;
+}
+
+#scroll {
+    margin: 0 8px 8px 8px;
+}
+
+#inner-box {
+    background: transparent;
+}
+
+#outer-box {
+    background: transparent;
+}
+
+.entry {
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: #dde1e7;
+}
+
+.entry:hover {
+    background-color: #262626;
+    color: #f2f4f8;
+}
+
+.entry:selected {
+    background-color: #393939;
+    color: #78a9ff;
+}
+
+.entry:selected .text {
+    color: #78a9ff;
+}

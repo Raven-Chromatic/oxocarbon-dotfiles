@@ -1,0 +1,109 @@
+/* Oxocarbon Dark — Waybar */
+
+* {
+    font-family: "FiraCode Nerd Font", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #161616;
+    color: #f2f4f8;
+    border-bottom: 2px solid #393939;
+}
+
+/* Workspaces */
+#workspaces button {
+    padding: 0 8px;
+    color: #dde1e7;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+    background: #262626;
+    color: #f2f4f8;
+}
+
+#workspaces button.active {
+    color: #78a9ff;
+    border-bottom: 2px solid #78a9ff;
+}
+
+#workspaces button.urgent {
+    color: #ff7eb6;
+    border-bottom: 2px solid #ff7eb6;
+}
+
+/* Window title */
+#window {
+    color: #dde1e7;
+    padding: 0 8px;
+}
+
+/* Clock */
+#clock {
+    color: #f2f4f8;
+    font-weight: bold;
+    padding: 0 12px;
+}
+
+/* Media */
+#mpris {
+    color: #42be65;
+    padding: 0 8px;
+}
+
+/* Audio */
+#pulseaudio {
+    color: #33b1ff;
+    padding: 0 8px;
+}
+
+#pulseaudio.muted {
+    color: #393939;
+}
+
+/* Network */
+#network {
+    color: #78a9ff;
+    padding: 0 8px;
+}
+
+#network.disconnected {
+    color: #ff7eb6;
+}
+
+/* Battery */
+#battery {
+    color: #42be65;
+    padding: 0 8px;
+}
+
+#battery.warning {
+    color: #ffe97b;
+}
+
+#battery.critical {
+    color: #ff7eb6;
+}
+
+#battery.charging {
+    color: #42be65;
+}
+
+/* Tray */
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #ff832b;
+}
